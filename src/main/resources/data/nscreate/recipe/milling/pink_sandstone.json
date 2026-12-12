@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "natures_spirit:pink_sandstone"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "id": "natures_spirit:pink_sand"
+    }
+  ]
+}

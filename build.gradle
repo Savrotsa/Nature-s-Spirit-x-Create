@@ -39,7 +39,8 @@ neoForge {
     }
 
     // This line is optional. Access Transformers are automatically detected
-    // accessTransformers.add('src/main/resources/META-INF/accesstransformer.cfg')
+    def at = file('src/main/resources/META-INF/accesstransformer.cfg')
+    accessTransformers.from(at)
 
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.

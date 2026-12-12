@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "natures_spirit:cobbled_travertine"
+    }
+  ],
+  "processing_time": 120,
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

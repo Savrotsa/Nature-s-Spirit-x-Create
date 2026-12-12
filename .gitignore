@@ -2,4 +2,4 @@
 build/
 .idea/
 run/
-src/*.txt
+*.txt
