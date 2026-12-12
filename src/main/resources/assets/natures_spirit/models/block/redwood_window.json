@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "natures_spirit:block/redwood_planks",
+    "side": "natures_spirit:block/palettes/redwood_window"
+  }
+}
