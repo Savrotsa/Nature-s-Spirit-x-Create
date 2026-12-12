@@ -18,26 +18,13 @@ public class NSCreate {
     public NSCreate(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
-
-
-
         NSCBlocks.register(modEventBus);
-
         modEventBus.addListener(this::addCreative);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
 
     }
-
-    /*
-    @SubscribeEvent
-    public static void onRegister(final RegisterEvent event) {
-        for (WoodSet woodSet : NSBlocks.getWoodSets()){
-            CreateRegistrate.connectedTextures(() -> new HorizontalCTBehaviour((CTSpriteShiftEntry) NSCWindowGen.vertical("palettes/" + woodSet.getName() + "_window")));
-        }
-    }
-    */
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
 
