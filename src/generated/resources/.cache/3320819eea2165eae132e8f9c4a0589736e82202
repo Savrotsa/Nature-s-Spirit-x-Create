@@ -1,0 +1,10 @@
+// 1.21.1	2026-12-12T15:27:20.405547	Registrate Provider for nscreate [Registries, Data Maps, Recipes, Advancements, Loot Tables, Tags (blocks), Tags (enchantments), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+ca0810d414351e95304ee4492b0ebf18d4c31127 assets/nscreate/blockstates/redwood_window.json
+0e122f2a9d3703969b051e1d60f6a344691cf8b6 assets/nscreate/lang/en_ud.json
+882b44d2b30ec7c3180336a757a6217c552c3c82 assets/nscreate/lang/en_us.json
+a62a45c5705373a5d2347b5965afc6df94363b4d assets/nscreate/models/block/redwood_window.json
+42948f5429dd96ce8c3494cc1619db6921019834 assets/nscreate/models/item/redwood_window.json
+f11ac54ad30785cb7d92acf2540bb9fc779cb017 data/minecraft/tags/block/impermeable.json
+745b6e41ecad2c1cbe5a99bddd596337c2319d22 data/nscreate/advancement/recipes/building_blocks/redwood_window.json
+3c3b34b7491eecd46afb19bdb4a3d418cfaafb32 data/nscreate/loot_table/blocks/redwood_window.json
+be3b77f1567cd111f2877cb8cc2816bcf75f0ccf data/nscreate/recipe/redwood_window.json
