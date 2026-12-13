@@ -1,5 +1,21 @@
 {
   "values": [
-    "nscreate:redwood_window"
+    "nscreate:redwood_window",
+    "nscreate:sugi_window",
+    "nscreate:wisteria_window",
+    "nscreate:fir_window",
+    "nscreate:willow_window",
+    "nscreate:aspen_window",
+    "nscreate:maple_window",
+    "nscreate:cypress_window",
+    "nscreate:olive_window",
+    "nscreate:joshua_window",
+    "nscreate:ghaf_window",
+    "nscreate:palo_verde_window",
+    "nscreate:coconut_window",
+    "nscreate:cedar_window",
+    "nscreate:larch_window",
+    "nscreate:mahogany_window",
+    "nscreate:saxaul_window"
   ]
 }

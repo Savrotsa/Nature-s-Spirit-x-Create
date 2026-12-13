@@ -1,0 +1,7 @@
+{
+  "parent": "nscreate:block/connected_glass_pane/side",
+  "textures": {
+    "edge": "natures_spirit:block/wisteria_planks",
+    "pane": "nscreate:block/palettes/wisteria_window"
+  }
+}

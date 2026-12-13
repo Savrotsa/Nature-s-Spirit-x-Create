@@ -1,0 +1,7 @@
+{
+  "parent": "nscreate:block/connected_glass_pane/post",
+  "textures": {
+    "edge": "natures_spirit:block/cedar_planks",
+    "pane": "nscreate:block/palettes/cedar_window"
+  }
+}

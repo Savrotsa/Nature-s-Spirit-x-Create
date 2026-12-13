@@ -1,0 +1,7 @@
+{
+  "parent": "nscreate:block/connected_glass_pane/side_alt",
+  "textures": {
+    "edge": "natures_spirit:block/olive_planks",
+    "pane": "nscreate:block/palettes/olive_window"
+  }
+}

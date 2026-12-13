@@ -1,0 +1,7 @@
+{
+  "parent": "nscreate:block/connected_glass_pane/noside_alt",
+  "textures": {
+    "edge": "natures_spirit:block/sugi_planks",
+    "pane": "nscreate:block/palettes/sugi_window"
+  }
+}

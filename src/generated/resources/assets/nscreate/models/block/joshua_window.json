@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "natures_spirit:block/joshua_planks",
+    "side": "nscreate:block/palettes/joshua_window"
+  }
+}

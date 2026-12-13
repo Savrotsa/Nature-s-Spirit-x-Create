@@ -1,0 +1,7 @@
+{
+  "parent": "nscreate:block/connected_glass_pane/post",
+  "textures": {
+    "edge": "natures_spirit:block/coconut_planks",
+    "pane": "nscreate:block/palettes/coconut_window"
+  }
+}

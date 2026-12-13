@@ -1,0 +1,7 @@
+{
+  "parent": "nscreate:block/connected_glass_pane/noside",
+  "textures": {
+    "edge": "natures_spirit:block/willow_planks",
+    "pane": "nscreate:block/palettes/willow_window"
+  }
+}

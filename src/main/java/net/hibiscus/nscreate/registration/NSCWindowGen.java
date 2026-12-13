@@ -46,11 +46,14 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 import static net.hibiscus.nscreate.NSCreate.REGISTRATE;
@@ -59,10 +62,13 @@ import static net.hibiscus.nscreate.NSCreate.REGISTRATE;
 public class NSCWindowGen {
 
 
-  private static final Map<WoodType, CTSpriteShiftEntry> WOODEN_WINDOWS = new IdentityHashMap();
+    private static final Map<WoodType, CTSpriteShiftEntry> WOODEN_WINDOWS = new IdentityHashMap();
 
   public static void populateWoodenWindows() {
-    NSBlocks.getWoodSets().forEach((woodSet) -> WOODEN_WINDOWS.put(woodSet.getWoodType().get(), vertical("palettes/" + woodSet.getName() + "_window")));
+    NSBlocks.getWoodSets().forEach((woodSet) -> {
+        if(!Objects.equals(woodSet.getName(), "sugi") && !Objects.equals(woodSet.getName(), "cypress")) WOODEN_WINDOWS.put(woodSet.getWoodType().get(), vertical("palettes/" + woodSet.getName() + "_window"));
+    else WOODEN_WINDOWS.put(woodSet.getWoodType().get(), getCT( AllCTTypes.RECTANGLE ,"palettes/" + woodSet.getName() + "_window"));
+    });
   }
 
   static {populateWoodenWindows();}
@@ -85,10 +91,11 @@ public class NSCWindowGen {
   }
 
 
-  public static BlockEntry<WindowBlock> customWindowBlock(String name, Supplier<? extends ItemLike> ingredient, Supplier<CTSpriteShiftEntry> ct, Supplier<Supplier<RenderType>> renderType, boolean translucent, Supplier<MapColor> color) {
-    NonNullFunction<String, ResourceLocation> end_texture = (n) -> NSCreate.id(palettesDir() + name + "_end");
+  public static BlockEntry<WindowBlock> customWoodenWindowBlock(WoodSet woodSet) {
+      String name = woodSet.getName() + "_window";
+      NonNullFunction<String, ResourceLocation> end_texture = ($) -> ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "block/" + woodSet.getName() + "_planks");
     NonNullFunction<String, ResourceLocation> side_texture = (n) -> NSCreate.id( palettesDir() + n);
-    return windowBlock(name, ingredient, ct, renderType, translucent, end_texture, side_texture, color).register();
+    return windowBlock(name, woodSet.getPlanks(), () -> WOODEN_WINDOWS.get(woodSet.getWoodType().get()), () -> RenderType::cutoutMipped, false, end_texture, side_texture, woodSet::getTopColor).register();
   }
 
   public static BlockEntry<WindowBlock> woodenWindowBlock(WoodSet woodSet, Supplier<Supplier<RenderType>> renderType, boolean translucent) {
@@ -111,76 +118,81 @@ public class NSCWindowGen {
     ;
     return blockBuilder;
   }
-//
-//  public static BlockBuilder<ConnectedGlassPaneBlock, CreateRegistrate> customWindowPane(String name, Supplier<? extends Block> parent, Supplier<CTSpriteShiftEntry> ctshift, Supplier<Supplier<RenderType>> renderType) {
-//    String var10000 = palettesDir();
-//    ResourceLocation topTexture = NSCreate.id(var10000 + name + "_pane_top");
-//    var10000 = palettesDir();
-//    ResourceLocation sideTexture = NSCreate.id(var10000 + name);
-//    return connectedGlassPane(name, parent, ctshift, sideTexture, sideTexture, topTexture, renderType, false);
-//  }
-//
-//  public static BlockEntry<ConnectedGlassPaneBlock> woodenWindowPane(WoodType woodType, Supplier<? extends Block> parent) {
-//    return woodenWindowPane(woodType, parent, () -> RenderType::cutoutMipped);
-//  }
-//
-//  public static BlockEntry<ConnectedGlassPaneBlock> woodenWindowPane(WoodType woodType, Supplier<? extends Block> parent, Supplier<Supplier<RenderType>> renderType) {
-//    String woodName = woodType.name();
-//    String name = woodName + "_window";
-//    ResourceLocation topTexture = ResourceLocation.withDefaultNamespace("block/" + woodName + "_planks");
-//    String var10000 = palettesDir();
-//    ResourceLocation sideTexture = NSCreate.id(var10000 + name);
-//    return connectedGlassPane(name, parent, () -> AllSpriteShifts.getWoodenWindow(woodType), sideTexture, sideTexture, topTexture, renderType, false).register();
-//  }
-//
-//  private static BlockBuilder<ConnectedGlassPaneBlock, CreateRegistrate> connectedGlassPane(String name, Supplier<? extends Block> parent, Supplier<CTSpriteShiftEntry> ctshift, ResourceLocation sideTexture, ResourceLocation itemSideTexture, ResourceLocation topTexture, Supplier<Supplier<RenderType>> renderType, boolean colorless) {
-//    NonNullConsumer<? super ConnectedGlassPaneBlock> connectedTextures = ctshift == null ? ($) -> {
-//    } : CreateRegistrate.connectedTextures(() -> new GlassPaneCTBehaviour((CTSpriteShiftEntry)ctshift.get()));
-//    String CGPparents = "block/connected_glass_pane/";
-//    String prefix = name + "_pane_";
-//    Function<RegistrateBlockstateProvider, ModelFile> post = getPaneModelProvider(CGPparents, prefix, "post", sideTexture, topTexture);
-//    Function<RegistrateBlockstateProvider, ModelFile> side = getPaneModelProvider(CGPparents, prefix, "side", sideTexture, topTexture);
-//    Function<RegistrateBlockstateProvider, ModelFile> sideAlt = getPaneModelProvider(CGPparents, prefix, "side_alt", sideTexture, topTexture);
-//    Function<RegistrateBlockstateProvider, ModelFile> noSide = getPaneModelProvider(CGPparents, prefix, "noside", sideTexture, topTexture);
-//    Function<RegistrateBlockstateProvider, ModelFile> noSideAlt = getPaneModelProvider(CGPparents, prefix, "noside_alt", sideTexture, topTexture);
-//    NonNullBiConsumer<DataGenContext<Block, ConnectedGlassPaneBlock>, RegistrateBlockstateProvider> stateProvider = (c, p) -> p.paneBlock((IronBarsBlock)c.get(), (ModelFile)post.apply(p), (ModelFile)side.apply(p), (ModelFile)sideAlt.apply(p), (ModelFile)noSide.apply(p), (ModelFile)noSideAlt.apply(p));
-//    return glassPane(name, parent, itemSideTexture, topTexture, ConnectedGlassPaneBlock::new, renderType, connectedTextures, stateProvider, colorless);
-//  }
-//
-//  private static Function<RegistrateBlockstateProvider, ModelFile> getPaneModelProvider(String CGPparents, String prefix, String partial, ResourceLocation sideTexture, ResourceLocation topTexture) {
-//    return (p) -> ((BlockModelBuilder)((BlockModelBuilder)p.models().withExistingParent(prefix + partial, NSCreate.id(CGPparents + partial))).texture("pane", sideTexture)).texture("edge", topTexture);
-//  }
-//
-//  private static <G extends GlassPaneBlock> BlockBuilder<G, CreateRegistrate> glassPane(String name, Supplier<? extends Block> parent, ResourceLocation sideTexture, ResourceLocation topTexture, NonNullFunction<BlockBehaviour.Properties, G> factory, Supplier<Supplier<RenderType>> renderType, NonNullConsumer<? super G> connectedTextures, NonNullBiConsumer<DataGenContext<Block, G>, RegistrateBlockstateProvider> stateProvider, boolean colorless) {
-//    name = name + "_pane";
-//    ItemBuilder<BlockItem, BlockBuilder<G, CreateRegistrate>> itemBuilder = ((BlockBuilder)REGISTRATE.block(name, factory).onRegister(connectedTextures)).addLayer(renderType).initialProperties(() -> Blocks.GLASS_PANE).properties((p) -> p.mapColor(((Block)parent.get()).defaultMapColor())).blockstate(stateProvider).recipe((c, p) -> {
-//      ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, (ItemLike)c.get(), 16).pattern("###").pattern("###").define('#', (ItemLike)parent.get()).unlockedBy("has_ingredient", RegistrateRecipeProvider.has((ItemLike)parent.get())).save(p);
-//      if (colorless) {
-//        DataIngredient var10001 = DataIngredient.tag(Tags.Items.GLASS_PANES_COLORLESS);
-//        RecipeCategory var10002 = RecipeCategory.BUILDING_BLOCKS;
-//        Objects.requireNonNull(c);
-//        p.stonecutting(var10001, var10002, c::get);
-//      }
-//
-//    }).loot((t, g) -> t.dropWhenSilkTouch(g)).item();
-//    if (colorless) {
-//      itemBuilder.tag(Tags.Items.GLASS_PANES, Tags.Items.GLASS_PANES_COLORLESS);
-//    } else {
-//      itemBuilder.tag(Tags.Items.GLASS_PANES);
-//    }
-//
-//    BlockBuilder<G, CreateRegistrate> blockBuilder = (BlockBuilder)itemBuilder.model((c, p) -> p.generated(c, new ResourceLocation[]{sideTexture})).build();
-//    if (colorless) {
-//      blockBuilder.tag(new TagKey[]{net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES, net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES_COLORLESS});
-//    } else {
-//      blockBuilder.tag(new TagKey[]{net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES});
-//    }
-//
-//    return blockBuilder;
-//  }
-//
 
-  public static CTSpriteShiftEntry vertical(String name) {
+
+  public static BlockEntry<ConnectedGlassPaneBlock> customWoodenWindowPane(WoodSet woodSet, Supplier<? extends Block> parent) {
+    String name = woodSet.getName() + "_window";
+    ResourceLocation topTexture = ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "block/" + woodSet.getName() + "_planks");
+    ResourceLocation sideTexture = NSCreate.id(palettesDir() + name);
+    return connectedGlassPane(name, parent, () -> WOODEN_WINDOWS.get(woodSet.getWoodType().get()), sideTexture, sideTexture, topTexture, () -> RenderType::cutoutMipped, false).register();
+  }
+
+  public static BlockEntry<ConnectedGlassPaneBlock> woodenWindowPane(WoodSet woodSet, Supplier<? extends Block> parent) {
+    return woodenWindowPane(woodSet, parent, () -> RenderType::cutoutMipped);
+  }
+
+  public static BlockEntry<ConnectedGlassPaneBlock> woodenWindowPane(WoodSet woodSet, Supplier<? extends Block> parent, Supplier<Supplier<RenderType>> renderType) {
+    String woodName = woodSet.getName();
+    String name = woodName + "_window";
+    ResourceLocation topTexture = ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "block/" + woodSet.getName() + "_planks");
+    ResourceLocation sideTexture = NSCreate.id(palettesDir() + name);
+    return connectedGlassPane(name, parent, () -> WOODEN_WINDOWS.get(woodSet.getWoodType().get()), sideTexture, sideTexture, topTexture, renderType, false).register();
+  }
+
+  private static BlockBuilder<ConnectedGlassPaneBlock, CreateRegistrate> connectedGlassPane(String name, Supplier<? extends Block> parent, Supplier<CTSpriteShiftEntry> ctshift, ResourceLocation sideTexture, ResourceLocation itemSideTexture, ResourceLocation topTexture, Supplier<Supplier<RenderType>> renderType, boolean colorless) {
+    NonNullConsumer<? super ConnectedGlassPaneBlock> connectedTextures = ctshift == null ? ($) -> {
+    } : CreateRegistrate.connectedTextures(() -> new GlassPaneCTBehaviour((CTSpriteShiftEntry)ctshift.get()));
+    String CGPparents = "block/connected_glass_pane/";
+    String prefix = name + "_pane_";
+    Function<RegistrateBlockstateProvider, ModelFile> post = getPaneModelProvider(CGPparents, prefix, "post", sideTexture, topTexture);
+    Function<RegistrateBlockstateProvider, ModelFile> side = getPaneModelProvider(CGPparents, prefix, "side", sideTexture, topTexture);
+    Function<RegistrateBlockstateProvider, ModelFile> sideAlt = getPaneModelProvider(CGPparents, prefix, "side_alt", sideTexture, topTexture);
+    Function<RegistrateBlockstateProvider, ModelFile> noSide = getPaneModelProvider(CGPparents, prefix, "noside", sideTexture, topTexture);
+    Function<RegistrateBlockstateProvider, ModelFile> noSideAlt = getPaneModelProvider(CGPparents, prefix, "noside_alt", sideTexture, topTexture);
+    NonNullBiConsumer<DataGenContext<Block, ConnectedGlassPaneBlock>, RegistrateBlockstateProvider> stateProvider = (c, p) -> p.paneBlock((IronBarsBlock)c.get(), (ModelFile)post.apply(p), (ModelFile)side.apply(p), (ModelFile)sideAlt.apply(p), (ModelFile)noSide.apply(p), (ModelFile)noSideAlt.apply(p));
+    return glassPane(name, parent, itemSideTexture, topTexture, ConnectedGlassPaneBlock::new, renderType, connectedTextures, stateProvider, colorless);
+  }
+
+  private static Function<RegistrateBlockstateProvider, ModelFile> getPaneModelProvider(String CGPparents, String prefix, String partial, ResourceLocation sideTexture, ResourceLocation topTexture) {
+    return (p) -> ((BlockModelBuilder)((BlockModelBuilder)p.models().withExistingParent(prefix + partial, NSCreate.id(CGPparents + partial))).texture("pane", sideTexture)).texture("edge", topTexture);
+  }
+
+  private static <G extends GlassPaneBlock> BlockBuilder<G, CreateRegistrate> glassPane(String name, Supplier<? extends Block> parent, ResourceLocation sideTexture, ResourceLocation topTexture, NonNullFunction<BlockBehaviour.Properties, G> factory, Supplier<Supplier<RenderType>> renderType, NonNullConsumer<? super G> connectedTextures, NonNullBiConsumer<DataGenContext<Block, G>, RegistrateBlockstateProvider> stateProvider, boolean colorless) {
+    name = name + "_pane";
+    ItemBuilder<BlockItem, BlockBuilder<G, CreateRegistrate>> itemBuilder = (REGISTRATE.get().block(name, factory)
+            .onRegister(connectedTextures)).addLayer(renderType)
+            .initialProperties(() -> Blocks.GLASS_PANE)
+            .properties(NSCWindowGen::glassProperties)
+            .properties((p) -> p.mapColor(((Block)parent.get()).defaultMapColor()))
+            .blockstate(stateProvider).recipe((c, p) -> {
+      ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, (ItemLike)c.get(), 16).pattern("###").pattern("###").define('#', (ItemLike)parent.get()).unlockedBy("has_ingredient", RegistrateRecipeProvider.has((ItemLike)parent.get())).save(p);
+      if (colorless) {
+        DataIngredient var10001 = DataIngredient.tag(Tags.Items.GLASS_PANES_COLORLESS);
+        RecipeCategory var10002 = RecipeCategory.BUILDING_BLOCKS;
+        Objects.requireNonNull(c);
+        p.stonecutting(var10001, var10002, c::get);
+      }
+
+    })
+            .loot((t, g) -> t.dropWhenSilkTouch(g)).item();
+    if (colorless) {
+      itemBuilder.tag(Tags.Items.GLASS_PANES, Tags.Items.GLASS_PANES_COLORLESS);
+    } else {
+      itemBuilder.tag(Tags.Items.GLASS_PANES);
+    }
+
+    BlockBuilder<G, CreateRegistrate> blockBuilder = (BlockBuilder)itemBuilder.model((c, p) -> p.generated(c, new ResourceLocation[]{sideTexture})).build();
+    if (colorless) {
+      blockBuilder.tag(new TagKey[]{net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES, net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES_COLORLESS});
+    } else {
+      blockBuilder.tag(new TagKey[]{net.neoforged.neoforge.common.Tags.Blocks.GLASS_PANES});
+    }
+
+    return blockBuilder;
+  }
+
+
+    public static CTSpriteShiftEntry vertical(String name) {
     return getCT(AllCTTypes.VERTICAL, name);
   }
 

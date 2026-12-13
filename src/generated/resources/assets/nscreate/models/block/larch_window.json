@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "natures_spirit:block/larch_planks",
+    "side": "nscreate:block/palettes/larch_window"
+  }
+}

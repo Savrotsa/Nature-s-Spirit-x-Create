@@ -1,0 +1,7 @@
+{
+  "parent": "nscreate:block/connected_glass_pane/noside",
+  "textures": {
+    "edge": "natures_spirit:block/redwood_planks",
+    "pane": "nscreate:block/palettes/redwood_window"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "natures_spirit:block/olive_planks",
+    "side": "nscreate:block/palettes/olive_window"
+  }
+}

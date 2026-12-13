@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nscreate:block/cypress_window"
+    }
+  }
+}

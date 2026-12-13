@@ -1,0 +1,21 @@
+{
+  "values": [
+    "nscreate:redwood_window_pane",
+    "nscreate:sugi_window_pane",
+    "nscreate:wisteria_window_pane",
+    "nscreate:fir_window_pane",
+    "nscreate:willow_window_pane",
+    "nscreate:aspen_window_pane",
+    "nscreate:maple_window_pane",
+    "nscreate:cypress_window_pane",
+    "nscreate:olive_window_pane",
+    "nscreate:joshua_window_pane",
+    "nscreate:ghaf_window_pane",
+    "nscreate:palo_verde_window_pane",
+    "nscreate:coconut_window_pane",
+    "nscreate:cedar_window_pane",
+    "nscreate:larch_window_pane",
+    "nscreate:mahogany_window_pane",
+    "nscreate:saxaul_window_pane"
+  ]
+}
