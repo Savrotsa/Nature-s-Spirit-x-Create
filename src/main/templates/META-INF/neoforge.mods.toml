@@ -76,7 +76,7 @@ side = "BOTH"
 modId = "create"
 type = "required"
 versionRange = "[6,)"
-ordering = "BEFORE"
+ordering = "AFTER"
 side = "BOTH"
 
 
@@ -84,7 +84,7 @@ side = "BOTH"
 modId = "natures_spirit"
 type = "required"
 versionRange = "[1,)"
-ordering = "BEFORE"
+ordering = "AFTER"
 side = "BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares

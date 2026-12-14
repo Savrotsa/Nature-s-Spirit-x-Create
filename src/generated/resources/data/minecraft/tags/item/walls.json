@@ -1,0 +1,8 @@
+{
+  "values": [
+    "nscreate:cut_travertine_wall",
+    "nscreate:polished_cut_travertine_wall",
+    "nscreate:cut_travertine_brick_wall",
+    "nscreate:small_travertine_brick_wall"
+  ]
+}

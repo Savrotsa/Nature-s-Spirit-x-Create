@@ -56,11 +56,9 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-import static net.hibiscus.nscreate.NSCreate.REGISTRATE;
-
 @SuppressWarnings("unchecked")
 public class NSCWindowGen {
-
+    private static final CreateRegistrate REGISTRATE = NSCreate.registrate();
 
     private static final Map<WoodType, CTSpriteShiftEntry> WOODEN_WINDOWS = new IdentityHashMap();
 
@@ -106,7 +104,7 @@ public class NSCWindowGen {
   }
 
   public static BlockBuilder<WindowBlock, CreateRegistrate> windowBlock(String name, Supplier<? extends ItemLike> ingredient, Supplier<CTSpriteShiftEntry> ct, Supplier<Supplier<RenderType>> renderType, boolean translucent, NonNullFunction<String, ResourceLocation> endTexture, NonNullFunction<String, ResourceLocation> sideTexture, Supplier<MapColor> color) {
-    BlockBuilder<WindowBlock, CreateRegistrate> blockBuilder = REGISTRATE.get().block(name, (p) -> new WindowBlock(p, translucent))
+    BlockBuilder<WindowBlock, CreateRegistrate> blockBuilder = REGISTRATE.block(name, (p) -> new WindowBlock(p, translucent))
         .onRegister(ct == null ? ($) -> {} : CreateRegistrate.connectedTextures(() -> new HorizontalCTBehaviour(ct.get())))
         .addLayer(renderType)
         .recipe((c, p) -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, (ItemLike)c.get(), 2).pattern(" # ").pattern("#X#").define('#', ingredient.get()).define('X', DataIngredient.tag(Tags.Items.GLASS_BLOCKS_COLORLESS).toVanilla()).unlockedBy("has_ingredient", RegistrateRecipeProvider.has(ingredient.get())).save(p))
@@ -159,7 +157,7 @@ public class NSCWindowGen {
 
   private static <G extends GlassPaneBlock> BlockBuilder<G, CreateRegistrate> glassPane(String name, Supplier<? extends Block> parent, ResourceLocation sideTexture, ResourceLocation topTexture, NonNullFunction<BlockBehaviour.Properties, G> factory, Supplier<Supplier<RenderType>> renderType, NonNullConsumer<? super G> connectedTextures, NonNullBiConsumer<DataGenContext<Block, G>, RegistrateBlockstateProvider> stateProvider, boolean colorless) {
     name = name + "_pane";
-    ItemBuilder<BlockItem, BlockBuilder<G, CreateRegistrate>> itemBuilder = (REGISTRATE.get().block(name, factory)
+    ItemBuilder<BlockItem, BlockBuilder<G, CreateRegistrate>> itemBuilder = (REGISTRATE.block(name, factory)
             .onRegister(connectedTextures)).addLayer(renderType)
             .initialProperties(() -> Blocks.GLASS_PANE)
             .properties(NSCWindowGen::glassProperties)

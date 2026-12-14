@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "nscreate:block/palettes/stone_types/polished/travertine_cut_polished"
+  }
+}

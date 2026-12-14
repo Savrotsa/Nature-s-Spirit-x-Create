@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "nscreate:cut_travertine_slab"
+    },
+    {
+      "item": "nscreate:cut_travertine_slab"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nscreate:cut_travertine"
+  }
+}

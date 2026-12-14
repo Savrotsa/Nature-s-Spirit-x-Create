@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "polished_cut_travertine_slab",
+  "key": {
+    "X": {
+      "item": "nscreate:polished_cut_travertine"
+    }
+  },
+  "pattern": [
+    "XXX"
+  ],
+  "result": {
+    "count": 6,
+    "id": "nscreate:polished_cut_travertine_slab"
+  }
+}

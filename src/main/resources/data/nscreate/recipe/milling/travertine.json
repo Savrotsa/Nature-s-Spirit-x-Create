@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "natures_spirit:travertine"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "create:limestone"
+    }
+  ]
+}

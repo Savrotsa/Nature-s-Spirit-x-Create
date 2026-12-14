@@ -1,0 +1,19 @@
+{
+  "values": [
+    "nscreate:cut_travertine",
+    "nscreate:cut_travertine_stairs",
+    "nscreate:cut_travertine_wall",
+    "nscreate:polished_cut_travertine",
+    "nscreate:polished_cut_travertine_stairs",
+    "nscreate:polished_cut_travertine_wall",
+    "nscreate:cut_travertine_bricks",
+    "nscreate:cut_travertine_brick_stairs",
+    "nscreate:cut_travertine_brick_wall",
+    "nscreate:small_travertine_bricks",
+    "nscreate:small_travertine_brick_stairs",
+    "nscreate:small_travertine_brick_wall",
+    "nscreate:layered_travertine",
+    "nscreate:travertine_pillar",
+    "natures_spirit:travertine"
+  ]
+}

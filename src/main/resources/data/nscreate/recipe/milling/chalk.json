@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "natures_spirit:chalk"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "count": 3,
+      "id": "natures_spirit:chalk_powder"
+    },
+    {
+      "chance": 0.25,
+      "id": "natures_spirit:chalk_powder"
+    }
+  ]
+}

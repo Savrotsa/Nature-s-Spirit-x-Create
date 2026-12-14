@@ -1,0 +1,22 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "natures_spirit:ornate_succulent"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:red_dye"
+    },
+    {
+      "chance": 0.2,
+      "id": "minecraft:yellow_dye"
+    },
+    {
+      "chance": 0.2,
+      "id": "minecraft:green_dye"
+    }
+  ]
+}

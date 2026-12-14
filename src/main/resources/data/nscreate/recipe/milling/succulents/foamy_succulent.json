@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "natures_spirit:foamy_succulent"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "minecraft:light_blue_dye"
+    },
+    {
+      "chance": 0.2,
+      "count": 2,
+      "id": "minecraft:cyan_dye"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "small_travertine_brick_slab",
+  "key": {
+    "X": {
+      "item": "nscreate:small_travertine_bricks"
+    }
+  },
+  "pattern": [
+    "XXX"
+  ],
+  "result": {
+    "count": 6,
+    "id": "nscreate:small_travertine_brick_slab"
+  }
+}

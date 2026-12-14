@@ -1,10 +1,13 @@
 package net.hibiscus.nscreate.registration;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllSpriteShifts;
+import com.simibubi.create.content.decoration.palettes.AllPaletteStoneTypes;
 import com.simibubi.create.content.decoration.palettes.ConnectedGlassPaneBlock;
 import com.simibubi.create.content.decoration.palettes.WindowBlock;
+import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.WindowGen;
 import com.simibubi.create.foundation.data.recipe.CommonMetal;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -35,14 +38,42 @@ import java.util.*;
 import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 import static com.simibubi.create.foundation.data.TagGen.tagBlockAndItem;
 import static net.hibiscus.nscreate.NSCreate.LOGGER;
-import static net.hibiscus.nscreate.NSCreate.REGISTRATE;
 
 public class NSCBlocks {
+    private static final CreateRegistrate REGISTRATE = NSCreate.registrate();
 
     public static final Map<WoodSet, BlockEntry<WindowBlock>> NSC_WOODEN_WINDOWS = new IdentityHashMap<>();
     public static final Map<WoodSet, BlockEntry<ConnectedGlassPaneBlock>> NSC_WOODEN_WINDOW_PANES = new IdentityHashMap<>();
+    public static final BlockEntry<Block> CHERT_ZINC_ORE;
 
-    static {makeWoodenWindows();}
+    static {
+        makeWoodenWindows();
+        NSCStoneTypes.register(REGISTRATE);
+        CHERT_ZINC_ORE = REGISTRATE.block("chert_zinc_ore", Block::new)
+                .initialProperties(() -> Blocks.GOLD_ORE)
+                .properties(p -> p.mapColor(MapColor.WOOD)
+                        .requiresCorrectToolForDrops()
+                        .sound(SoundType.STONE)
+                        .strength(0.9f))
+                .transform(pickaxeOnly())
+                .loot((lt, b) ->  {
+                    HolderLookup.RegistryLookup<Enchantment> enchantmentRegistryLookup = lt.getRegistries().lookupOrThrow(Registries.ENCHANTMENT);
+                    lt.add(b, lt.createSilkTouchDispatchTable(b,
+                            lt.applyExplosionDecay(b, LootItem.lootTableItem(AllItems.RAW_ZINC.get())
+                                    .apply(ApplyBonusCount.addOreBonusCount(enchantmentRegistryLookup.getOrThrow(Enchantments.FORTUNE))))));
+                })
+                .blockstate((c, p) -> p.simpleBlock(c.get(), p.models().cubeAll(c.getName(), NSCreate.id("block/"+c.getName()) )))
+                .tag(BlockTags.NEEDS_STONE_TOOL)
+                .tag(Tags.Blocks.ORES)
+                .transform(tagBlockAndItem(Map.of(
+                        CommonMetal.ZINC.ores.blocks(), CommonMetal.ZINC.ores.items()
+                )))
+                .tag(Tags.Items.ORES)
+                .build()
+                .register();
+
+
+    }
     //SUGI and CYPRESS are big
 
     // Redwood, mahogany, ghaf, maple, aspen, palo verde, olive, larch, cedar, cocunt, wisteria, saxual, joshua, willow, fir
@@ -59,31 +90,8 @@ public class NSCBlocks {
         }
     }
 
-    //public static final BlockEntry<ConnectedGlassPaneBlock> REDWOOD_WINDOW_PANE = NSCWindowGen.woodenWindowPane(NSBlocks.REDWOOD, NSC_WOODEN_WINDOWS.get("redwood"));
 
 
-    public static final BlockEntry<Block> CHERT_ZINC_ORE = REGISTRATE.get().block("chert_zinc_ore", Block::new)
-            .initialProperties(() -> Blocks.GOLD_ORE)
-            .properties(p -> p.mapColor(MapColor.WOOD)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.STONE)
-                    .strength(0.9f))
-            .transform(pickaxeOnly())
-            .loot((lt, b) ->  {
-                HolderLookup.RegistryLookup<Enchantment> enchantmentRegistryLookup = lt.getRegistries().lookupOrThrow(Registries.ENCHANTMENT);
-                lt.add(b, lt.createSilkTouchDispatchTable(b,
-                        lt.applyExplosionDecay(b, LootItem.lootTableItem(AllItems.RAW_ZINC.get())
-                                .apply(ApplyBonusCount.addOreBonusCount(enchantmentRegistryLookup.getOrThrow(Enchantments.FORTUNE))))));
-            })
-            .blockstate((c, p) -> p.simpleBlock(c.get(), p.models().cubeAll(c.getName(), NSCreate.id("block/"+c.getName()) )))
-            .tag(BlockTags.NEEDS_STONE_TOOL)
-            .tag(Tags.Blocks.ORES)
-            .transform(tagBlockAndItem(Map.of(
-                    CommonMetal.ZINC.ores.blocks(), CommonMetal.ZINC.ores.items()
-            )))
-            .tag(Tags.Items.ORES)
-            .build()
-            .register();
 
 
 

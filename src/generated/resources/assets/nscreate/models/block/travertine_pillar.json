@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "nscreate:block/palettes/stone_types/cap/travertine_cut_cap",
+    "side": "nscreate:block/palettes/stone_types/pillar/travertine_cut_pillar"
+  }
+}

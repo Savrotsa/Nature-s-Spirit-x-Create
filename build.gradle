@@ -9,6 +9,7 @@ version = mod_version
 group = mod_group_id
 
 repositories {
+    maven { url = "https://maven.createmod.net/" } // Ponder, Flywheel
     exclusiveContent {
         forRepository {
             maven {
@@ -113,7 +114,12 @@ dependencies {
     implementation "maven.modrinth:WBvnqHfV:EQReaqUo"
     implementation "maven.modrinth:LNytGWDc:UjX6dr61"
 
-
+    implementation("net.createmod.ponder:ponder-neoforge:$ponder_version+mc$minecraft_version") {
+        version {
+            strictly "[$ponder_version+mc$minecraft_version,)"
+            prefer "$ponder_version+mc$minecraft_version"
+        }
+    }
     implementation("com.tterrag.registrate:Registrate:$registrate_version")
     // Example mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

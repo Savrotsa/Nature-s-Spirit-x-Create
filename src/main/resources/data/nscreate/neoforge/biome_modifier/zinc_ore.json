@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#nscreate:ns_chert_biomes",
+  "features": "nscreate:zinc_ore",
+  "step": "underground_ores"
+}

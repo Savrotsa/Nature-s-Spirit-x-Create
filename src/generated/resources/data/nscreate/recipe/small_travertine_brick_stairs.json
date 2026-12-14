@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "small_travertine_brick_stairs",
+  "key": {
+    "X": {
+      "item": "nscreate:small_travertine_bricks"
+    }
+  },
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "result": {
+    "count": 4,
+    "id": "nscreate:small_travertine_brick_stairs"
+  }
+}

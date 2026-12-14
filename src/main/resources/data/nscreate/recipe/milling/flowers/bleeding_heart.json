@@ -1,0 +1,24 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "natures_spirit:bleeding_heart"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 4,
+      "id": "minecraft:pink_dye"
+    },
+    {
+      "chance": 0.1,
+      "count": 3,
+      "id": "minecraft:lime_dye"
+    },
+    {
+      "chance": 0.25,
+      "id": "minecraft:magenta_dye"
+    }
+  ]
+}
