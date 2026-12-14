@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "nscreate:small_chert_brick_slab"
+    },
+    {
+      "item": "nscreate:small_chert_brick_slab"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nscreate:small_chert_bricks"
+  }
+}

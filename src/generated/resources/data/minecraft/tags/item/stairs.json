@@ -3,6 +3,10 @@
     "nscreate:cut_travertine_stairs",
     "nscreate:polished_cut_travertine_stairs",
     "nscreate:cut_travertine_brick_stairs",
-    "nscreate:small_travertine_brick_stairs"
+    "nscreate:small_travertine_brick_stairs",
+    "nscreate:cut_chert_stairs",
+    "nscreate:polished_cut_chert_stairs",
+    "nscreate:cut_chert_brick_stairs",
+    "nscreate:small_chert_brick_stairs"
   ]
 }

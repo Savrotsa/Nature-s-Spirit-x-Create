@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "polished_cut_chert_slab",
+  "key": {
+    "X": {
+      "item": "nscreate:polished_cut_chert"
+    }
+  },
+  "pattern": [
+    "XXX"
+  ],
+  "result": {
+    "count": 6,
+    "id": "nscreate:polished_cut_chert_slab"
+  }
+}

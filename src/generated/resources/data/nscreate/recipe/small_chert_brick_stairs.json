@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "small_chert_brick_stairs",
+  "key": {
+    "X": {
+      "item": "nscreate:small_chert_bricks"
+    }
+  },
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "result": {
+    "count": 4,
+    "id": "nscreate:small_chert_brick_stairs"
+  }
+}

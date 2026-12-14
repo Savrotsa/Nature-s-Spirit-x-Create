@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stone_types_chert": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#create:stone_types/chert"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nscreate:polished_cut_chert_wall_from_stone_types_chert_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stone_types_chert"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nscreate:polished_cut_chert_wall_from_stone_types_chert_stonecutting"
+    ]
+  }
+}

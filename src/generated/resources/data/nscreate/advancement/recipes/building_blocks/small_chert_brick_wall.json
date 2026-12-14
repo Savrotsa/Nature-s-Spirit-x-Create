@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_small_chert_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nscreate:small_chert_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nscreate:small_chert_brick_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_small_chert_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nscreate:small_chert_brick_wall"
+    ]
+  }
+}

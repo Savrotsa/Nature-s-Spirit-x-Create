@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cut_chert": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nscreate:cut_chert"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nscreate:cut_chert_stairs"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cut_chert"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nscreate:cut_chert_stairs"
+    ]
+  }
+}

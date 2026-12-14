@@ -1,0 +1,19 @@
+{
+  "values": [
+    "nscreate:cut_chert",
+    "nscreate:cut_chert_stairs",
+    "nscreate:cut_chert_wall",
+    "nscreate:polished_cut_chert",
+    "nscreate:polished_cut_chert_stairs",
+    "nscreate:polished_cut_chert_wall",
+    "nscreate:cut_chert_bricks",
+    "nscreate:cut_chert_brick_stairs",
+    "nscreate:cut_chert_brick_wall",
+    "nscreate:small_chert_bricks",
+    "nscreate:small_chert_brick_stairs",
+    "nscreate:small_chert_brick_wall",
+    "nscreate:layered_chert",
+    "nscreate:chert_pillar",
+    "natures_spirit:chert"
+  ]
+}

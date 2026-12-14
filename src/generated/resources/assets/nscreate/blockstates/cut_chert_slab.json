@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "nscreate:block/cut_chert_slab"
+    },
+    "type=double": {
+      "model": "nscreate:block/cut_chert"
+    },
+    "type=top": {
+      "model": "nscreate:block/cut_chert_slab_top"
+    }
+  }
+}

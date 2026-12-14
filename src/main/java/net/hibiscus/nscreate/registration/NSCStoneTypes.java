@@ -22,8 +22,8 @@ import java.util.function.Supplier;
 public enum NSCStoneTypes {
     //TRAVERTINE(NSCPaletteBlockPattern.VANILLA_RANGE, (r) -> r.paletteStoneBlock("travertine", () -> Blocks.DEEPSLATE, true, false).properties((p) -> p.destroyTime(1.5F).mapColor(MapColor.COLOR_LIGHT_GRAY)).register()),
     //CHERT(NSCPaletteBlockPattern.VANILLA_RANGE, (r) -> r.paletteStoneBlock("chert", () -> Blocks.DEEPSLATE, true, false).properties((p) -> p.destroyTime(0.9F).mapColor(MapColor.WOOD)).register());
-    TRAVERTINE(NSCPaletteBlockPattern.STANDARD_RANGE, (r) -> () -> NSBlocks.TRAVERTINE.getBase()::get)/*,
-    CHERT(NSCPaletteBlockPattern.STANDARD_RANGE, (r) -> () -> NSBlocks.CHERT.getBase()::get)*/;
+    TRAVERTINE(NSCPaletteBlockPattern.STANDARD_RANGE, (r) -> () -> NSBlocks.TRAVERTINE.getBase()::get),
+    CHERT(NSCPaletteBlockPattern.STANDARD_RANGE, (r) -> () -> NSBlocks.CHERT.getBase()::get);
 
     private Function<CreateRegistrate, Supplier<NonNullSupplier<Block>>> factory;
     private NSCPaletteStones variants;

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "nscreate:polished_cut_chert_slab"
+    },
+    {
+      "item": "nscreate:polished_cut_chert_slab"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "nscreate:polished_cut_chert"
+  }
+}

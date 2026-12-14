@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "small_chert_brick_slab",
+  "key": {
+    "X": {
+      "item": "nscreate:small_chert_bricks"
+    }
+  },
+  "pattern": [
+    "XXX"
+  ],
+  "result": {
+    "count": 6,
+    "id": "nscreate:small_chert_brick_slab"
+  }
+}

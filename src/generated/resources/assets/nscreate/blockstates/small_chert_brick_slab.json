@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "nscreate:block/small_chert_brick_slab"
+    },
+    "type=double": {
+      "model": "nscreate:block/small_chert_bricks"
+    },
+    "type=top": {
+      "model": "nscreate:block/small_chert_brick_slab_top"
+    }
+  }
+}
