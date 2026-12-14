@@ -1,8 +1,8 @@
 package net.hibiscus.nscreate.datagen;
 
 import com.simibubi.create.AllTags;
-import net.hibiscus.naturespirit.blocks.CoconutBlock;
-import net.hibiscus.naturespirit.registration.NSBlocks;
+import net.hibiscus.natures_spirit.blocks.CoconutBlock;
+import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.hibiscus.nscreate.NSCreate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -24,14 +24,14 @@ public class NSCBlockTags extends BlockTagsProvider {
         tag(AllTags.AllBlockTags.TREE_ATTACHMENTS.tag)
                 .add(NSBlocks.COCONUT_BLOCK.get())
                 .add(NSBlocks.OLIVE_BRANCH.get())
-                .add(NSBlocks.WILLOW.getVines().get())
-                .add(NSBlocks.WISTERIA.getWhiteVines().get())
-                .add(NSBlocks.WISTERIA.getPinkVines().get())
-                .add(NSBlocks.WISTERIA.getPurpleVines().get())
-                .add(NSBlocks.WISTERIA.getBlueVines().get())
-                .add(NSBlocks.WISTERIA.getWhiteVinesPlant().get())
-                .add(NSBlocks.WISTERIA.getPinkVinesPlant().get())
-                .add(NSBlocks.WISTERIA.getPurpleVinesPlant().get())
-                .add(NSBlocks.WISTERIA.getBlueVinesPlant().get());
+                .add(NSBlocks.WILLOW_TREE_SET.getVines().get())
+                .add(NSBlocks.WHITE_WISTERIA_TREE_SET.getVines().get())
+                .add(NSBlocks.PINK_WISTERIA_TREE_SET.getVines().get())
+                .add(NSBlocks.PURPLE_WISTERIA_TREE_SET.getVines().get())
+                .add(NSBlocks.BLUE_WISTERIA_TREE_SET.getVines().get())
+                .add(NSBlocks.WHITE_WISTERIA_TREE_SET.getVinesPlant().get())
+                .add(NSBlocks.PINK_WISTERIA_TREE_SET.getVinesPlant().get())
+                .add(NSBlocks.PURPLE_WISTERIA_TREE_SET.getVinesPlant().get())
+                .add(NSBlocks.BLUE_WISTERIA_TREE_SET.getVinesPlant().get());
     }
 }

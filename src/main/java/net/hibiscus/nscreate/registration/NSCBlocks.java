@@ -6,9 +6,11 @@ import com.simibubi.create.content.decoration.palettes.WindowBlock;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.recipe.CommonMetal;
 import com.tterrag.registrate.util.entry.BlockEntry;
-import net.hibiscus.naturespirit.registration.NSBlocks;
-import net.hibiscus.naturespirit.registration.sets.WoodSet;
+import net.hibiscus.natures_spirit.registration.NSBlocks;
+import net.hibiscus.natures_spirit.registration.sets.wood_sets.AWoodSet;
 import net.hibiscus.nscreate.NSCreate;
+import net.hibiscus.nscreate.util.NSCStoneTypes;
+import net.hibiscus.nscreate.util.NSCWindowGen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
@@ -30,8 +32,8 @@ import static com.simibubi.create.foundation.data.TagGen.tagBlockAndItem;
 public class NSCBlocks {
     private static final CreateRegistrate REGISTRATE = NSCreate.registrate();
 
-    public static final Map<WoodSet, BlockEntry<WindowBlock>> NSC_WOODEN_WINDOWS = new IdentityHashMap<>();
-    public static final Map<WoodSet, BlockEntry<ConnectedGlassPaneBlock>> NSC_WOODEN_WINDOW_PANES = new IdentityHashMap<>();
+    public static final Map<AWoodSet, BlockEntry<WindowBlock>> NSC_WOODEN_WINDOWS = new IdentityHashMap<>();
+    public static final Map<AWoodSet, BlockEntry<ConnectedGlassPaneBlock>> NSC_WOODEN_WINDOW_PANES = new IdentityHashMap<>();
     public static final BlockEntry<Block> CHERT_ZINC_ORE;
 
     static {
@@ -66,7 +68,7 @@ public class NSCBlocks {
 
     // Redwood, mahogany, ghaf, maple, aspen, palo verde, olive, larch, cedar, cocunt, wisteria, saxual, joshua, willow, fir
     private static void makeWoodenWindows(){
-        for(WoodSet woodSet : NSBlocks.getWoodSets()){
+        for(AWoodSet woodSet : NSBlocks.getWoodSets()){
             if (!Objects.equals(woodSet.getName(), "sugi") && !Objects.equals(woodSet.getName(), "cypress")){
                 NSC_WOODEN_WINDOWS.put(woodSet ,NSCWindowGen.woodenWindowBlock(woodSet));
                 NSC_WOODEN_WINDOW_PANES.put(woodSet, NSCWindowGen.woodenWindowPane(woodSet, NSC_WOODEN_WINDOWS.get(woodSet)));

@@ -1,4 +1,4 @@
-package net.hibiscus.nscreate.registration;
+package net.hibiscus.nscreate.util;
 
 import java.util.Optional;
 import java.util.function.Function;
@@ -32,9 +32,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 
-import static net.hibiscus.nscreate.registration.NSCPaletteBlockPattern.PatternNameType.*;
-import static net.hibiscus.nscreate.registration.NSCPartialPaletteBlock.ALL_PARTIALS;
-import static net.hibiscus.nscreate.registration.NSCPartialPaletteBlock.FOR_POLISHED;
+import static net.hibiscus.nscreate.util.NSCPaletteBlockPattern.PatternNameType.*;
+import static net.hibiscus.nscreate.util.NSCPartialPaletteBlock.ALL_PARTIALS;
+import static net.hibiscus.nscreate.util.NSCPartialPaletteBlock.FOR_POLISHED;
 
 public class NSCPaletteBlockPattern {
 

@@ -1,20 +1,15 @@
-package net.hibiscus.nscreate.registration;
+package net.hibiscus.nscreate.util;
 
 import com.simibubi.create.AllTags;
 import com.simibubi.create.Create;
-import com.simibubi.create.content.decoration.palettes.PaletteBlockPattern;
 import com.tterrag.registrate.util.nullness.NonNullSupplier;
 import net.createmod.catnip.lang.Lang;
-import net.hibiscus.naturespirit.registration.NSBlocks;
-import net.hibiscus.nscreate.NSCreate;
-import net.hibiscus.nscreate.registration.NSCPaletteStones;
+import net.hibiscus.natures_spirit.registration.NSBlocks;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.MapColor;
 
 import java.util.function.Function;
 import java.util.function.Supplier;

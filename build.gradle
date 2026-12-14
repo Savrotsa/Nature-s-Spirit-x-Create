@@ -111,7 +111,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     runtimeOnly("maven.modrinth:lithostitched:$lithostitched_version-neoforge-21.1")
-    implementation "maven.modrinth:WBvnqHfV:EQReaqUo"
+    implementation "maven.modrinth:WBvnqHfV:9ukaoAYN"
     implementation "maven.modrinth:LNytGWDc:UjX6dr61"
 
     implementation("net.createmod.ponder:ponder-neoforge:$ponder_version+mc$minecraft_version") {

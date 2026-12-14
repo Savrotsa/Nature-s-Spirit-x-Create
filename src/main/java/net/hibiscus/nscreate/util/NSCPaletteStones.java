@@ -1,4 +1,4 @@
-package net.hibiscus.nscreate.registration;
+package net.hibiscus.nscreate.util;
 
 import static com.simibubi.create.foundation.data.CreateRegistrate.connectedTextures;
 import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;

@@ -1,17 +1,10 @@
-package net.hibiscus.nscreate.registration;
+package net.hibiscus.nscreate.util;
 
-import com.simibubi.create.AllSpriteShifts;
-import com.simibubi.create.Create;
-import com.simibubi.create.CreateClient;
-import com.simibubi.create.content.decoration.palettes.ConnectedGlassBlock;
 import com.simibubi.create.content.decoration.palettes.ConnectedGlassPaneBlock;
 import com.simibubi.create.content.decoration.palettes.GlassPaneBlock;
 import com.simibubi.create.content.decoration.palettes.WindowBlock;
 import com.simibubi.create.foundation.block.connected.*;
-import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.CreateRegistrate;
-import com.simibubi.create.foundation.data.WindowGen;
-import com.tterrag.registrate.Registrate;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.DataGenContext;
@@ -23,9 +16,9 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import com.tterrag.registrate.util.nullness.NonNullConsumer;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
-import net.hibiscus.naturespirit.NatureSpirit;
-import net.hibiscus.naturespirit.registration.NSBlocks;
-import net.hibiscus.naturespirit.registration.sets.WoodSet;
+import net.hibiscus.natures_spirit.NaturesSpirit;
+import net.hibiscus.natures_spirit.registration.NSBlocks;
+import net.hibiscus.natures_spirit.registration.sets.wood_sets.AWoodSet;
 import net.hibiscus.nscreate.NSCreate;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
@@ -41,7 +34,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -84,21 +76,21 @@ public class NSCWindowGen {
     return false;
   }
 
-  public static BlockEntry<WindowBlock> woodenWindowBlock(WoodSet woodSet) {
+  public static BlockEntry<WindowBlock> woodenWindowBlock(AWoodSet woodSet) {
     return woodenWindowBlock(woodSet, () -> RenderType::cutoutMipped, false);
   }
 
 
-  public static BlockEntry<WindowBlock> customWoodenWindowBlock(WoodSet woodSet) {
+  public static BlockEntry<WindowBlock> customWoodenWindowBlock(AWoodSet woodSet) {
       String name = woodSet.getName() + "_window";
-      NonNullFunction<String, ResourceLocation> end_texture = ($) -> ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "block/" + woodSet.getName() + "_planks");
+      NonNullFunction<String, ResourceLocation> end_texture = ($) -> NaturesSpirit.id("block/" + woodSet.getName() + "_planks");
     NonNullFunction<String, ResourceLocation> side_texture = (n) -> NSCreate.id( palettesDir() + n);
     return windowBlock(name, woodSet.getPlanks(), () -> WOODEN_WINDOWS.get(woodSet.getWoodType().get()), () -> RenderType::cutoutMipped, false, end_texture, side_texture, woodSet::getTopColor).register();
   }
 
-  public static BlockEntry<WindowBlock> woodenWindowBlock(WoodSet woodSet, Supplier<Supplier<RenderType>> renderType, boolean translucent) {
+  public static BlockEntry<WindowBlock> woodenWindowBlock(AWoodSet woodSet, Supplier<Supplier<RenderType>> renderType, boolean translucent) {
     String name = woodSet.getName() + "_window";
-    NonNullFunction<String, ResourceLocation> end_texture = ($) -> ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "block/" + woodSet.getName() + "_planks");
+    NonNullFunction<String, ResourceLocation> end_texture = ($) -> NaturesSpirit.id("block/" + woodSet.getName() + "_planks");
     NonNullFunction<String, ResourceLocation> side_texture = (n) -> NSCreate.id(palettesDir() + n);
     return windowBlock(name, woodSet.getPlanks(), () -> WOODEN_WINDOWS.get(woodSet.getWoodType().get()), renderType, translucent, end_texture, side_texture, woodSet::getTopColor).register();
   }
@@ -118,21 +110,21 @@ public class NSCWindowGen {
   }
 
 
-  public static BlockEntry<ConnectedGlassPaneBlock> customWoodenWindowPane(WoodSet woodSet, Supplier<? extends Block> parent) {
+  public static BlockEntry<ConnectedGlassPaneBlock> customWoodenWindowPane(AWoodSet woodSet, Supplier<? extends Block> parent) {
     String name = woodSet.getName() + "_window";
-    ResourceLocation topTexture = ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "block/" + woodSet.getName() + "_planks");
+    ResourceLocation topTexture = NaturesSpirit.id("block/" + woodSet.getName() + "_planks");
     ResourceLocation sideTexture = NSCreate.id(palettesDir() + name);
     return connectedGlassPane(name, parent, () -> WOODEN_WINDOWS.get(woodSet.getWoodType().get()), sideTexture, sideTexture, topTexture, () -> RenderType::cutoutMipped, false).register();
   }
 
-  public static BlockEntry<ConnectedGlassPaneBlock> woodenWindowPane(WoodSet woodSet, Supplier<? extends Block> parent) {
+  public static BlockEntry<ConnectedGlassPaneBlock> woodenWindowPane(AWoodSet woodSet, Supplier<? extends Block> parent) {
     return woodenWindowPane(woodSet, parent, () -> RenderType::cutoutMipped);
   }
 
-  public static BlockEntry<ConnectedGlassPaneBlock> woodenWindowPane(WoodSet woodSet, Supplier<? extends Block> parent, Supplier<Supplier<RenderType>> renderType) {
+  public static BlockEntry<ConnectedGlassPaneBlock> woodenWindowPane(AWoodSet woodSet, Supplier<? extends Block> parent, Supplier<Supplier<RenderType>> renderType) {
     String woodName = woodSet.getName();
     String name = woodName + "_window";
-    ResourceLocation topTexture = ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "block/" + woodSet.getName() + "_planks");
+    ResourceLocation topTexture = NaturesSpirit.id("block/" + woodSet.getName() + "_planks");
     ResourceLocation sideTexture = NSCreate.id(palettesDir() + name);
     return connectedGlassPane(name, parent, () -> WOODEN_WINDOWS.get(woodSet.getWoodType().get()), sideTexture, sideTexture, topTexture, renderType, false).register();
   }
